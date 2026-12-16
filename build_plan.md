@@ -46,16 +46,16 @@ Branch: none (sets up the repo itself).
 
 Branch: `ci/phase-1-scaffold`
 
-- [ ] `create-next-app`: TypeScript (strict), App Router, ESLint, `src/` dir
-- [ ] Prettier + ESLint config; `.editorconfig`; `.nvmrc` / `engines` pinned
-- [ ] Husky + lint-staged (format/lint staged files on commit)
-- [ ] commitlint (Conventional Commits enforced on every local commit)
-- [ ] GitHub Actions `ci.yml`: install → lint → type check → build, on every PR
-- [ ] GitHub Actions PR-title check (Conventional Commit format)
-- [ ] PR template + issue templates; Dependabot for npm + GitHub Actions
+- [x] `create-next-app`: TypeScript (strict), App Router, ESLint, `src/` dir
+- [x] Prettier + ESLint config; `.editorconfig`; `.nvmrc` / `engines` pinned
+- [x] Husky + lint-staged (format/lint staged files on commit)
+- [x] commitlint (Conventional Commits enforced on every local commit)
+- [x] GitHub Actions `ci.yml`: install → lint → type check → build, on every PR
+- [x] GitHub Actions PR-title check (Conventional Commit format)
+- [x] PR template + issue templates; Dependabot for npm + GitHub Actions
 - [ ] Add CI jobs as **required status checks** in branch protection
-- [ ] `package.json`: `"author": "Elizabeth Holley"`, `"license": "UNLICENSED"`
-- [ ] Fill in `CLAUDE.md` → Commands and Project structure
+- [x] `package.json`: `"author": "Elizabeth Holley"`, `"license": "UNLICENSED"`
+- [x] Fill in `CLAUDE.md` → Commands and Project structure
 
 ## Phase 2: Test harness
 

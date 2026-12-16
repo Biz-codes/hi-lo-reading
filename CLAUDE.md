@@ -160,8 +160,34 @@ topic's history before explaining that topic.
 
 ## Commands
 
-_To be filled in during Phase 1 (scaffold)._
+Run from the repo root. Node comes from nvm (`.nvmrc`), so in non-interactive shells
+(e.g. Claude's Bash tool) run `source ~/.nvm/nvm.sh` first.
+
+| Command             | What it does                                         |
+| ------------------- | ---------------------------------------------------- |
+| `pnpm install`      | Install dependencies (also installs the git hooks)   |
+| `pnpm dev`          | Start the dev server at http://localhost:3000        |
+| `pnpm build`        | Production build                                     |
+| `pnpm start`        | Serve the production build                           |
+| `pnpm lint`         | ESLint                                               |
+| `pnpm format`       | Format all files with Prettier (writes changes)      |
+| `pnpm format:check` | Check formatting without changing files (CI uses it) |
+| `pnpm typecheck`    | Generate Next.js route types, then `tsc --noEmit`    |
+
+CI (`.github/workflows/ci.yml`) runs format:check → lint (`--max-warnings=0`) → typecheck →
+build on every PR. Git hooks run lint-staged on commit and commitlint on commit messages.
 
 ## Project structure
 
-_To be filled in during Phase 1 (scaffold)._
+```
+src/app/                 Next.js App Router: folders are routes (layout.tsx, page.tsx)
+public/                  Static files served as-is
+docs/learning-log.md     Per-topic learning ratings (see Learning mode)
+.github/workflows/       CI (ci.yml) and PR-title check (pr-title.yml)
+.github/                 PR template, issue forms, Dependabot config
+.husky/                  Git hooks: pre-commit (lint-staged), commit-msg (commitlint)
+build_plan.md            Phased roadmap and status
+```
+
+Config files at the root: `eslint.config.mjs`, `.prettierrc.json`, `.lintstagedrc.json`,
+`commitlint.config.mjs`, `next.config.ts`, `tsconfig.json`, `.editorconfig`, `.nvmrc`.

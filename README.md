@@ -19,7 +19,18 @@ TypeScript · Next.js · Supabase (PostgreSQL) · Claude API · Vitest · Playwr
 
 ## Getting started
 
-_Setup instructions will be added in Phase 1._
+Prerequisites: [nvm](https://github.com/nvm-sh/nvm) (or another Node version manager),
+and pnpm.
+
+```sh
+git clone https://github.com/Biz-codes/hi-lo-reading.git
+cd hi-lo-reading
+nvm install          # installs the Node version in .nvmrc
+pnpm install         # installs dependencies and git hooks
+pnpm dev             # http://localhost:3000
+```
+
+Useful scripts: `pnpm lint`, `pnpm format`, `pnpm typecheck`, `pnpm build`.
 
 ## Contributing
 

@@ -3,16 +3,21 @@
 Per-topic ratings given after each code walkthrough (see "Learning mode" in `CLAUDE.md`).
 Claude reads this at the start of each session and checks a topic's history before explaining it.
 
-- **SCHEMA:** 1 = already knew it … 5 = brand new. 4→1 makes future explanations of that
-  topic progressively briefer; 5 changes nothing.
+- **SCHEMA:** 1 = already knew it … 5 = brand new. 5–3 keep full detail (3 = review the
+  basics of a familiar tool); 2 = briefer; 1 = skip.
 - **QUALITY:** 1 = unclear or wrong … 5 = perfectly clear and trustworthy. Below 5 → check
   chat feedback for the cause, and fact-check that topic more next time.
 
-| Date | Phase / step | Topic | SCHEMA | QUALITY | Notes |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-16 | Phase 1 / step 1: scaffold | Next.js App Router file conventions | 4 | 4 | Unclear: "plain React" used without definition; owner asked. Define framework vs. library terms up front |
-| 2026-12-16 | Phase 1 / step 1: scaffold | Next.js server vs. client components | 4 | 5 | |
-| 2026-12-16 | Phase 1 / step 1: scaffold | Next.js generated route types | 4 | 5 | `LayoutProps`, `next typegen` |
-| 2026-12-16 | Phase 1 / step 1: scaffold | Next.js config: Cache Components & Partial Prefetching | 3 | 5 | |
-| 2026-12-16 | Phase 1 / step 1: scaffold | Version pinning (.nvmrc, engines, packageManager, lockfile) | 3 | 5 | |
-| 2026-12-16 | Phase 1 / step 1: scaffold | pnpm specifics (peer deps, allowBuilds) | 2 | 5 | |
+| Date       | Phase / step                   | Topic                                                       | SCHEMA | QUALITY | Notes                                                                                                    |
+| ---------- | ------------------------------ | ----------------------------------------------------------- | ------ | ------- | -------------------------------------------------------------------------------------------------------- |
+| 2026-12-16 | Phase 1 / step 1: scaffold     | Next.js App Router file conventions                         | 4      | 4       | Unclear: "plain React" used without definition; owner asked. Define framework vs. library terms up front |
+| 2026-12-16 | Phase 1 / step 1: scaffold     | Next.js server vs. client components                        | 4      | 5       |                                                                                                          |
+| 2026-12-16 | Phase 1 / step 1: scaffold     | Next.js generated route types                               | 4      | 5       | `LayoutProps`, `next typegen`                                                                            |
+| 2026-12-16 | Phase 1 / step 1: scaffold     | Next.js config: Cache Components & Partial Prefetching      | 3      | 5       |                                                                                                          |
+| 2026-12-16 | Phase 1 / step 1: scaffold     | Version pinning (.nvmrc, engines, packageManager, lockfile) | 3      | 5       |                                                                                                          |
+| 2026-12-16 | Phase 1 / step 1: scaffold     | pnpm specifics (peer deps, allowBuilds)                     | 2      | 5       |                                                                                                          |
+| 2026-12-16 | Phase 1 / step 2: code quality | Prettier vs. ESLint roles                                   | 4      | 5       |                                                                                                          |
+| 2026-12-16 | Phase 1 / step 2: code quality | ESLint flat config                                          | 4      | 5       |                                                                                                          |
+| 2026-12-16 | Phase 1 / step 2: code quality | Prettier config & plugins                                   | 4      | 5       | Tailwind class sorting, .prettierignore                                                                  |
+| 2026-12-16 | Phase 1 / step 2: code quality | EditorConfig                                                | 3      | 5       |                                                                                                          |
+| 2026-12-16 | Phase 1 / step 2: code quality | npm scripts (write vs. check modes, `&&` chaining)          | 3      | 5       |                                                                                                          |

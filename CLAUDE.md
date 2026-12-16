@@ -31,15 +31,15 @@ vocabulary building and morphology.
 
 ### Domain glossary
 
-| Term | Meaning |
-| --- | --- |
-| Decodable concept | One sound/spelling unit or pattern, e.g. short a, CVC, digraph `sh`, prefix `un-` |
-| Sight word | A word taught as a whole rather than decoded, e.g. `the`, `a` |
-| Decodable concepts set (`DecodableConceptsSet`) | A named group of decodable concepts + sight words a text is limited to |
-| Curated concepts set | Concepts sets the owner has built (e.g. "short a, CVC with s/t, + the, a") |
-| Custom concepts set | A concepts set a teacher builds and saves to reuse |
-| Out-of-set word | A word not decodable from the active concepts set; the app reads it aloud |
-| Help click | A student clicking a word for help; logged per student, text and word |
+| Term                                            | Meaning                                                                           |
+| ----------------------------------------------- | --------------------------------------------------------------------------------- |
+| Decodable concept                               | One sound/spelling unit or pattern, e.g. short a, CVC, digraph `sh`, prefix `un-` |
+| Sight word                                      | A word taught as a whole rather than decoded, e.g. `the`, `a`                     |
+| Decodable concepts set (`DecodableConceptsSet`) | A named group of decodable concepts + sight words a text is limited to            |
+| Curated concepts set                            | Concepts sets the owner has built (e.g. "short a, CVC with s/t, + the, a")        |
+| Custom concepts set                             | A concepts set a teacher builds and saves to reuse                                |
+| Out-of-set word                                 | A word not decodable from the active concepts set; the app reads it aloud         |
+| Help click                                      | A student clicking a word for help; logged per student, text and word             |
 
 ### Roles and tiers
 
@@ -98,21 +98,21 @@ tracked across sessions. Present them as a **numbered list** and ask the owner t
 
 **SCHEMA** (how much was new: sets how brief future explanations of that topic should be)
 
-| # | Label | Meaning |
-| --- | --- | --- |
-| 1 | Existing schema | I already knew everything covered. Yay me! |
-| 2 | Some new knowledge | I knew most of it; some concepts are clearer now. |
-| 3 | 50/50 | I knew a lot, but also learned lots of new info. |
-| 4 | Skill builder | I gained many new skills from this session. |
-| 5 | New concept | Most or all of the content was brand new to me. |
+| #   | Label              | Meaning                                           |
+| --- | ------------------ | ------------------------------------------------- |
+| 1   | Existing schema    | I already knew everything covered. Yay me!        |
+| 2   | Some new knowledge | I knew most of it; some concepts are clearer now. |
+| 3   | 50/50              | I knew a lot, but also learned lots of new info.  |
+| 4   | Skill builder      | I gained many new skills from this session.       |
+| 5   | New concept        | Most or all of the content was brand new to me.   |
 
 **QUALITY** (how good the explanation was)
 
-| # | Meaning |
-| --- | --- |
-| 1 | Confusing/unclear, needed a lot of follow-up, or contained info I know to be wrong. |
-| 2–4 | Somewhere in between. |
-| 5 | Perfectly clear; I'm confident the info is good and I can use these skills going forward. |
+| #   | Meaning                                                                                   |
+| --- | ----------------------------------------------------------------------------------------- |
+| 1   | Confusing/unclear, needed a lot of follow-up, or contained info I know to be wrong.       |
+| 2–4 | Somewhere in between.                                                                     |
+| 5   | Perfectly clear; I'm confident the info is good and I can use these skills going forward. |
 
 **Recording:** add one row per topic to `docs/learning-log.md` (date, phase/step, topic,
 SCHEMA, QUALITY, notes). Read the log at the start of each session, and check it for a
@@ -121,12 +121,11 @@ topic's history before explaining that topic.
 **How to adapt: SCHEMA.** The owner wants to learn fast and be challenged. Ratings
 **only ever make explanations briefer**. They never make them slower or more basic.
 
-- **SCHEMA 5:** no change. Keep the default level of detail for that topic.
-- **SCHEMA 4 → 1:** each step down means briefer explanations of that topic next time:
-  - **4:** slightly briefer. Trim the basics that were just covered.
-  - **3:** noticeably briefer. Mention the concept and focus on what's new.
-  - **2:** mostly skip. Just a line on anything genuinely new.
-  - **1:** skip explaining it unless something unusual comes up.
+- **SCHEMA 5, 4, 3:** no change. Keep the full default level of detail, **including the
+  basics**. The owner uses 3 for familiar tools whose underlying basics they want to review,
+  so don't trim fundamentals on a 3.
+- **SCHEMA 2:** briefer. Just a line or two on anything genuinely new.
+- **SCHEMA 1:** skip explaining it unless something unusual comes up.
 - Use the topic's recent history, not just the latest rating. Repeated low SCHEMA scores
   on a topic mean it's mastered.
 

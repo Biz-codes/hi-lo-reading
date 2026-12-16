@@ -28,15 +28,19 @@ Check boxes off as work merges.
 
 Branch: none (sets up the repo itself).
 
-- [ ] Install Node.js LTS (via a version manager, e.g. `fnm` or `nvm`) and pnpm
-- [ ] Install Docker Desktop (needed later for local Supabase)
-- [ ] `gh auth login`
-- [ ] Initial commit on `main`: `CLAUDE.md`, `build_plan.md`, `README.md`, `.gitignore`,
-      `docs/`, `.claude/settings.json` (the only direct commit to `main`)
-- [ ] Create the GitHub repo with `gh repo create` and push `main`
-- [ ] Repo settings: squash-merge only, auto-delete merged branches
-- [ ] Branch protection / ruleset on `main`: require a PR, block force-pushes and deletion,
-      require conversation resolution (required status checks are added in Phase 1 once CI exists)
+- [x] Install Node.js LTS via `nvm` (per-user, in `~/.nvm`) and pnpm
+- [x] Docker Desktop available (needed later for local Supabase)
+- [x] `gh auth login` (account: `Biz-codes`)
+- [x] Repo git identity: `Elizabeth Holley <72680779+Biz-codes@users.noreply.github.com>`
+      (GitHub no-reply address, so commits link to the profile without exposing an email)
+- [x] Initial commits on `main`: project docs, conventions, proprietary `LICENSE`
+      (the only direct commits to `main`; everything after goes through PRs)
+- [ ] Create the **public** GitHub repo with `gh repo create` and push `main`
+- [ ] Repo settings: squash-merge only (PR title → commit message), auto-delete merged
+      branches, secret scanning + push protection, Dependabot alerts
+- [ ] Branch ruleset on `main`: require a PR (0 approvals, since solo authors can't approve
+      their own PRs), block force-pushes and deletion, require linear history and conversation
+      resolution, no bypass (required status checks are added in Phase 1 once CI exists)
 
 ## Phase 1: Project scaffold & CI
 
@@ -204,13 +208,11 @@ Branch: `chore/phase-13-hardening`
 
 ## Open decisions
 
-Decide these when the relevant phase starts. Record each decision here.
+Only decisions that are still open are listed here. Once one is made, record it where it
+applies (the phase checklist or `CLAUDE.md`) and remove its row.
 
 | Decision | Needed by | Notes |
 | --- | --- | --- |
-| Repo visibility (public/private) | Phase 0 | Private is the usual choice for a commercial SaaS |
-| Package manager | Phase 0 | Recommend pnpm |
-| ~~Pronunciation notation~~ | Phase 3 | **Decided:** phonics/dictionary respelling (`/b/`, `/sh/`, `/ě/` …) |
 | Source of word respellings | Phase 3 | Owner-supplied word lists, conversion from an open pronunciation dictionary, AI-assisted with owner review, or a mix |
 | Data access layer | Phase 5 | Supabase JS client + generated types vs. an ORM like Drizzle |
 | Text-to-speech provider | Phase 10 | Browser Web Speech API (free, voices vary) vs. a cloud TTS (consistent, costs money) |

@@ -26,3 +26,8 @@ _Setup instructions will be added in Phase 1._
 - Branch per change; PRs into `main` (protected).
 - [Conventional Commits](https://www.conventionalcommits.org/) for commit messages and PR titles.
 - All tests must pass in CI before merging.
+
+## License
+
+Copyright © 2026 Elizabeth Holley. All rights reserved.
+This code is publicly visible for viewing only. See [`LICENSE`](LICENSE).

@@ -50,6 +50,7 @@ Branch: `ci/phase-1-scaffold`
 - [ ] GitHub Actions PR-title check (Conventional Commit format)
 - [ ] PR template + issue templates; Dependabot for npm + GitHub Actions
 - [ ] Add CI jobs as **required status checks** in branch protection
+- [ ] `package.json`: `"author": "Elizabeth Holley"`, `"license": "UNLICENSED"`
 - [ ] Fill in `CLAUDE.md` → Commands and Project structure
 
 ## Phase 2: Test harness
@@ -141,6 +142,7 @@ Branch: `feat/phase-8-teacher-authoring` (likely split into several PRs)
       (PDF text extraction; images via Claude vision)
 - [ ] Generate a draft via Phase 4 using the chosen concepts set
 - [ ] Editor with **live decodability highlighting** (out-of-set words marked)
+- [ ] Site footer: "© <year> Elizabeth Holley"
 - [ ] Save drafts; manage "my materials"
 - [ ] Tests across the full flow, including e2e create-and-save
 

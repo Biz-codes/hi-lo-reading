@@ -48,6 +48,15 @@ vocabulary building and morphology.
   Gets a discount for contributing to the library.
 - **Student:** reads assigned texts (student subscription tier).
 
+## Copyright & license
+
+- Copyright holder: **Elizabeth Holley**. Proprietary, all rights reserved (see `LICENSE`).
+- The repo is **public** (portfolio). Never commit proprietary data: curated concepts sets,
+  word respellings or production AI prompts. Load them from private storage instead.
+- Where a notice belongs, use `© <year> Elizabeth Holley`, e.g. in the `LICENSE` file,
+  the README, `package.json` (`"author"`, `"license": "UNLICENSED"`) and the site footer.
+  Don't add per-file headers.
+
 ## Tech stack
 
 - **TypeScript** (strict mode) everywhere

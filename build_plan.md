@@ -53,7 +53,7 @@ Branch: `ci/phase-1-scaffold`
 - [x] GitHub Actions `ci.yml`: install → lint → type check → build, on every PR
 - [x] GitHub Actions PR-title check (Conventional Commit format)
 - [x] PR template + issue templates; Dependabot for npm + GitHub Actions
-- [ ] Add CI jobs as **required status checks** in branch protection
+- [x] Add CI jobs as **required status checks** in branch protection
 - [x] `package.json`: `"author": "Elizabeth Holley"`, `"license": "UNLICENSED"`
 - [x] Fill in `CLAUDE.md` → Commands and Project structure
 

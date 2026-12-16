@@ -1,0 +1,149 @@
+# CLAUDE.md
+
+Guidance for Claude when working in this repository.
+
+## Project
+
+A SaaS app for creating **true hi-lo reading materials**: high-interest content written
+so a student can decode it, based on the specific decodable concepts they have learned.
+
+- **Hi (interest):** content comes from interest areas, curriculum requirements, or
+  uploaded source material (text, PDF, images) that gets rewritten into decodable text.
+- **Lo (readability):** text is limited to a chosen set of **decodable concepts**.
+- **Library:** teachers create materials and contribute them to a shared library.
+  Teachers who contribute get a discounted subscription.
+- **Student experience:** a warm-up on the text's decodable concepts, then guided reading.
+  The app reads aloud any word outside the concepts set. Students can click any word for
+  help, and each click is logged so teachers can use it in lesson planning.
+
+See `build_plan.md` for phases and current status.
+
+## Readability system (important)
+
+The product uses the owner's **own readability system**, built on phonics, sight words,
+vocabulary building and morphology.
+
+- **Never** use or suggest established readability formulas or grade-level measures
+  (Flesch-Kincaid, Lexile, Dale-Chall, ATOS, etc.).
+- A text is "readable" for a student only if every word can be decoded from the active
+  concepts set, is a listed sight word, or is flagged to be read aloud by the app.
+- When the rules for decoding are unclear, **ask the owner**. Do not guess at phonics rules.
+
+### Domain glossary
+
+| Term | Meaning |
+| --- | --- |
+| Decodable concept | One sound/spelling unit or pattern, e.g. short a, CVC, digraph `sh`, prefix `un-` |
+| Sight word | A word taught as a whole rather than decoded, e.g. `the`, `a` |
+| Decodable concepts set (`DecodableConceptsSet`) | A named group of decodable concepts + sight words a text is limited to |
+| Curated concepts set | Concepts sets the owner has built (e.g. "short a, CVC with s/t, + the, a") |
+| Custom concepts set | A concepts set a teacher builds and saves to reuse |
+| Out-of-set word | A word not decodable from the active concepts set; the app reads it aloud |
+| Help click | A student clicking a word for help; logged per student, text and word |
+
+### Roles and tiers
+
+- **Admin (owner):** manages curated concepts sets and the library.
+- **Teacher:** creates materials, builds custom concepts sets, assigns texts, sees student data.
+  Gets a discount for contributing to the library.
+- **Student:** reads assigned texts (student subscription tier).
+
+## Tech stack
+
+- **TypeScript** (strict mode) everywhere
+- **Next.js** (App Router): UI + server code
+- **Supabase**: PostgreSQL, Auth, Storage, Row-Level Security
+- **Claude API**: generating and rewriting content
+- **Vitest**: unit + integration tests; **Playwright**: e2e tests
+- **GitHub Actions**: CI and branch protection checks
+
+## Working agreement: learning mode
+
+The owner is building their coding skills. They know TypeScript, Angular and React.
+**Next.js and Supabase are new to them.**
+
+- Work in small steps. After writing or changing code, **stop and walk through it**:
+  what it does, why it is built that way, and any Next.js/Supabase concepts involved.
+  Don't start the next step until the owner says to.
+- Where it helps, compare Next.js concepts to things the owner already knows in Angular or React.
+- Prefer clear, idiomatic code over clever code.
+
+### Ratings after each explanation
+
+Ratings apply to **code walkthroughs only** (not docs/planning steps).
+
+At the end of every code walkthrough, review the session and **break it into the distinct
+skills/topics it covered** (e.g. "Next.js App Router layouts", "SQL migrations", "GHA
+workflows", "Vitest mocking"). Use specific, reusable topic names so the same topic can be
+tracked across sessions. List them and ask the owner to rate **each topic** on both scales:
+
+**SCHEMA** (how much was new: sets how brief future explanations of that topic should be)
+
+| # | Label | Meaning |
+| --- | --- | --- |
+| 1 | Existing schema | I already knew everything covered. Yay me! |
+| 2 | Some new knowledge | I knew most of it; some concepts are clearer now. |
+| 3 | 50/50 | I knew a lot, but also learned lots of new info. |
+| 4 | Skill builder | I gained many new skills from this session. |
+| 5 | New concept | Most or all of the content was brand new to me. |
+
+**QUALITY** (how good the explanation was)
+
+| # | Meaning |
+| --- | --- |
+| 1 | Confusing/unclear, needed a lot of follow-up, or contained info I know to be wrong. |
+| 2–4 | Somewhere in between. |
+| 5 | Perfectly clear; I'm confident the info is good and I can use these skills going forward. |
+
+**Recording:** add one row per topic to `docs/learning-log.md` (date, phase/step, topic,
+SCHEMA, QUALITY, notes). Read the log at the start of each session, and check it for a
+topic's history before explaining that topic.
+
+**How to adapt: SCHEMA.** The owner wants to learn fast and be challenged. Ratings
+**only ever make explanations briefer**. They never make them slower or more basic.
+
+- **SCHEMA 5:** no change. Keep the default level of detail for that topic.
+- **SCHEMA 4 → 1:** each step down means briefer explanations of that topic next time:
+  - **4:** slightly briefer. Trim the basics that were just covered.
+  - **3:** noticeably briefer. Mention the concept and focus on what's new.
+  - **2:** mostly skip. Just a line on anything genuinely new.
+  - **1:** skip explaining it unless something unusual comes up.
+- Use the topic's recent history, not just the latest rating. Repeated low SCHEMA scores
+  on a topic mean it's mastered.
+
+**How to adapt: QUALITY.**
+
+- **Below 5:** first, look back over the owner's questions and feedback in the chat for
+  where things were unclear (the owner will try to call these out as they go). If the cause
+  is still unclear, **ask** what was unclear. Note the cause in the log.
+- Next time that topic comes up, **fact-check more**: verify claims against official docs
+  before stating them.
+- **If the low score was because of wrong info:** correct the mistake explicitly and note
+  it in the log.
+
+## Git workflow
+
+- **Conventional Commits** (`feat:`, `fix:`, `test:`, `chore:`, `docs:`, `refactor:`, `ci:`).
+  Add a scope where it helps, e.g. `feat(decoder): ...`.
+- **One branch + one PR per build-plan phase** (or major step), e.g. `feat/phase-3-decoder`.
+- **Never commit or push straight to `main`.** It is protected. Changes merge only through
+  a PR with green CI.
+- Commit or push only when the owner asks. Keep commits small and focused.
+- Never commit secrets (`.env*`, API keys, Supabase service keys).
+
+## Testing rules
+
+- Every feature ships with tests:
+  - **Unit:** pure logic, especially the decoding/readability engine.
+  - **Integration:** server actions, database access, API routes (against local Supabase).
+  - **E2E:** key user flows in Playwright.
+- Write or update tests in the same PR as the code. CI must pass before merging.
+- The readability engine is the core of the product: aim for thorough coverage there.
+
+## Commands
+
+_To be filled in during Phase 1 (scaffold)._
+
+## Project structure
+
+_To be filled in during Phase 1 (scaffold)._

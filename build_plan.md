@@ -35,10 +35,10 @@ Branch: none (sets up the repo itself).
       (GitHub no-reply address, so commits link to the profile without exposing an email)
 - [x] Initial commits on `main`: project docs, conventions, proprietary `LICENSE`
       (the only direct commits to `main`; everything after goes through PRs)
-- [ ] Create the **public** GitHub repo with `gh repo create` and push `main`
-- [ ] Repo settings: squash-merge only (PR title → commit message), auto-delete merged
+- [x] Create the **public** GitHub repo with `gh repo create` and push `main`
+- [x] Repo settings: squash-merge only (PR title → commit message), auto-delete merged
       branches, secret scanning + push protection, Dependabot alerts
-- [ ] Branch ruleset on `main`: require a PR (0 approvals, since solo authors can't approve
+- [x] Branch ruleset on `main`: require a PR (0 approvals, since solo authors can't approve
       their own PRs), block force-pushes and deletion, require linear history and conversation
       resolution, no bypass (required status checks are added in Phase 1 once CI exists)
 

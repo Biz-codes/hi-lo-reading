@@ -10,3 +10,9 @@ Claude reads this at the start of each session and checks a topic's history befo
 
 | Date | Phase / step | Topic | SCHEMA | QUALITY | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | Phase 1 / step 1: scaffold | Next.js App Router file conventions | 4 | 4 | Unclear: "plain React" used without definition; owner asked. Define framework vs. library terms up front |
+| 2026-12-16 | Phase 1 / step 1: scaffold | Next.js server vs. client components | 4 | 5 | |
+| 2026-12-16 | Phase 1 / step 1: scaffold | Next.js generated route types | 4 | 5 | `LayoutProps`, `next typegen` |
+| 2026-12-16 | Phase 1 / step 1: scaffold | Next.js config: Cache Components & Partial Prefetching | 3 | 5 | |
+| 2026-12-16 | Phase 1 / step 1: scaffold | Version pinning (.nvmrc, engines, packageManager, lockfile) | 3 | 5 | |
+| 2026-12-16 | Phase 1 / step 1: scaffold | pnpm specifics (peer deps, allowBuilds) | 2 | 5 | |

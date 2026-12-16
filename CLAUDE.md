@@ -66,15 +66,23 @@ vocabulary building and morphology.
 - **Vitest**: unit + integration tests; **Playwright**: e2e tests
 - **GitHub Actions**: CI and branch protection checks
 
+This project uses **Next.js 16**, which is newer than Claude's training data. Before writing
+Next.js code, follow `AGENTS.md` (imported below) and check the docs bundled at
+`node_modules/next/dist/docs/`.
+
+@AGENTS.md
+
 ## Working agreement: learning mode
 
-The owner is building their coding skills. They know TypeScript, Angular and React.
+The owner is building their coding skills. They know TypeScript, Angular and React on the
+frontend, and **Node.js/Express and Python** on the backend.
 **Next.js and Supabase are new to them.**
 
 - Work in small steps. After writing or changing code, **stop and walk through it**:
   what it does, why it is built that way, and any Next.js/Supabase concepts involved.
   Don't start the next step until the owner says to.
-- Where it helps, compare Next.js concepts to things the owner already knows in Angular or React.
+- Where it helps, compare new concepts to what the owner already knows: Angular/React for
+  frontend, Express (routes, middleware, `req`/`res`) for Next.js server code.
 - Prefer clear, idiomatic code over clever code.
 
 ### Ratings after each explanation
@@ -84,7 +92,9 @@ Ratings apply to **code walkthroughs only** (not docs/planning steps).
 At the end of every code walkthrough, review the session and **break it into the distinct
 skills/topics it covered** (e.g. "Next.js App Router layouts", "SQL migrations", "GHA
 workflows", "Vitest mocking"). Use specific, reusable topic names so the same topic can be
-tracked across sessions. List them and ask the owner to rate **each topic** on both scales:
+tracked across sessions. Present them as a **numbered list** and ask the owner to rate
+**each topic** on both scales. The owner replies by number in short form, e.g. `1. S4 Q5`
+(S = SCHEMA, Q = QUALITY). If a topic is left unrated, log it as unrated and mention it once.
 
 **SCHEMA** (how much was new: sets how brief future explanations of that topic should be)
 

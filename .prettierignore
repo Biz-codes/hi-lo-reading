@@ -1,0 +1,5 @@
+# Prettier also skips everything in .gitignore.
+
+# Generated: managed by tools, not by us
+pnpm-lock.yaml
+AGENTS.md

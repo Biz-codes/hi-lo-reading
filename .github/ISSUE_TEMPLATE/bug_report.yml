@@ -1,0 +1,43 @@
+name: Bug report
+description: Something isn't working as expected.
+title: "fix: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Decoding engine
+        - AI generation
+        - Teacher authoring
+        - Library
+        - Student reader
+        - Teacher insights
+        - Accounts / billing
+        - Tooling / CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, device, account role (admin / teacher / student).

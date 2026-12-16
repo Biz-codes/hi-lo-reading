@@ -46,16 +46,16 @@ Branch: none (sets up the repo itself).
 
 Branch: `ci/phase-1-scaffold`
 
-- [ ] `create-next-app`: TypeScript (strict), App Router, ESLint, `src/` dir
-- [ ] Prettier + ESLint config; `.editorconfig`; `.nvmrc` / `engines` pinned
-- [ ] Husky + lint-staged (format/lint staged files on commit)
-- [ ] commitlint (Conventional Commits enforced on every local commit)
-- [ ] GitHub Actions `ci.yml`: install → lint → type check → build, on every PR
-- [ ] GitHub Actions PR-title check (Conventional Commit format)
-- [ ] PR template + issue templates; Dependabot for npm + GitHub Actions
-- [ ] Add CI jobs as **required status checks** in branch protection
-- [ ] `package.json`: `"author": "Elizabeth Holley"`, `"license": "UNLICENSED"`
-- [ ] Fill in `CLAUDE.md` → Commands and Project structure
+- [x] `create-next-app`: TypeScript (strict), App Router, ESLint, `src/` dir
+- [x] Prettier + ESLint config; `.editorconfig`; `.nvmrc` / `engines` pinned
+- [x] Husky + lint-staged (format/lint staged files on commit)
+- [x] commitlint (Conventional Commits enforced on every local commit)
+- [x] GitHub Actions `ci.yml`: install → lint → type check → build, on every PR
+- [x] GitHub Actions PR-title check (Conventional Commit format)
+- [x] PR template + issue templates; Dependabot for npm + GitHub Actions
+- [x] Add CI jobs as **required status checks** in branch protection
+- [x] `package.json`: `"author": "Elizabeth Holley"`, `"license": "UNLICENSED"`
+- [x] Fill in `CLAUDE.md` → Commands and Project structure
 
 ## Phase 2: Test harness
 
@@ -211,10 +211,10 @@ Branch: `chore/phase-13-hardening`
 Only decisions that are still open are listed here. Once one is made, record it where it
 applies (the phase checklist or `CLAUDE.md`) and remove its row.
 
-| Decision | Needed by | Notes |
-| --- | --- | --- |
-| Source of word respellings | Phase 3 | Owner-supplied word lists, conversion from an open pronunciation dictionary, AI-assisted with owner review, or a mix |
-| Data access layer | Phase 5 | Supabase JS client + generated types vs. an ORM like Drizzle |
-| Text-to-speech provider | Phase 10 | Browser Web Speech API (free, voices vary) vs. a cloud TTS (consistent, costs money) |
-| Student privacy compliance | Phase 10 | Children's data (e.g. COPPA, FERPA, state laws) affects how student accounts work. Get proper advice before launch |
-| Pricing per tier | Phase 12 | Including the size of the contributor discount |
+| Decision                   | Needed by | Notes                                                                                                                |
+| -------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------- |
+| Source of word respellings | Phase 3   | Owner-supplied word lists, conversion from an open pronunciation dictionary, AI-assisted with owner review, or a mix |
+| Data access layer          | Phase 5   | Supabase JS client + generated types vs. an ORM like Drizzle                                                         |
+| Text-to-speech provider    | Phase 10  | Browser Web Speech API (free, voices vary) vs. a cloud TTS (consistent, costs money)                                 |
+| Student privacy compliance | Phase 10  | Children's data (e.g. COPPA, FERPA, state laws) affects how student accounts work. Get proper advice before launch   |
+| Pricing per tier           | Phase 12  | Including the size of the contributor discount                                                                       |

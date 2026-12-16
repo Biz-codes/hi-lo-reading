@@ -31,15 +31,15 @@ vocabulary building and morphology.
 
 ### Domain glossary
 
-| Term | Meaning |
-| --- | --- |
-| Decodable concept | One sound/spelling unit or pattern, e.g. short a, CVC, digraph `sh`, prefix `un-` |
-| Sight word | A word taught as a whole rather than decoded, e.g. `the`, `a` |
-| Decodable concepts set (`DecodableConceptsSet`) | A named group of decodable concepts + sight words a text is limited to |
-| Curated concepts set | Concepts sets the owner has built (e.g. "short a, CVC with s/t, + the, a") |
-| Custom concepts set | A concepts set a teacher builds and saves to reuse |
-| Out-of-set word | A word not decodable from the active concepts set; the app reads it aloud |
-| Help click | A student clicking a word for help; logged per student, text and word |
+| Term                                            | Meaning                                                                           |
+| ----------------------------------------------- | --------------------------------------------------------------------------------- |
+| Decodable concept                               | One sound/spelling unit or pattern, e.g. short a, CVC, digraph `sh`, prefix `un-` |
+| Sight word                                      | A word taught as a whole rather than decoded, e.g. `the`, `a`                     |
+| Decodable concepts set (`DecodableConceptsSet`) | A named group of decodable concepts + sight words a text is limited to            |
+| Curated concepts set                            | Concepts sets the owner has built (e.g. "short a, CVC with s/t, + the, a")        |
+| Custom concepts set                             | A concepts set a teacher builds and saves to reuse                                |
+| Out-of-set word                                 | A word not decodable from the active concepts set; the app reads it aloud         |
+| Help click                                      | A student clicking a word for help; logged per student, text and word             |
 
 ### Roles and tiers
 
@@ -66,15 +66,23 @@ vocabulary building and morphology.
 - **Vitest**: unit + integration tests; **Playwright**: e2e tests
 - **GitHub Actions**: CI and branch protection checks
 
+This project uses **Next.js 16**, which is newer than Claude's training data. Before writing
+Next.js code, follow `AGENTS.md` (imported below) and check the docs bundled at
+`node_modules/next/dist/docs/`.
+
+@AGENTS.md
+
 ## Working agreement: learning mode
 
-The owner is building their coding skills. They know TypeScript, Angular and React.
+The owner is building their coding skills. They know TypeScript, Angular and React on the
+frontend, and **Node.js/Express and Python** on the backend.
 **Next.js and Supabase are new to them.**
 
 - Work in small steps. After writing or changing code, **stop and walk through it**:
   what it does, why it is built that way, and any Next.js/Supabase concepts involved.
   Don't start the next step until the owner says to.
-- Where it helps, compare Next.js concepts to things the owner already knows in Angular or React.
+- Where it helps, compare new concepts to what the owner already knows: Angular/React for
+  frontend, Express (routes, middleware, `req`/`res`) for Next.js server code.
 - Prefer clear, idiomatic code over clever code.
 
 ### Ratings after each explanation
@@ -84,25 +92,27 @@ Ratings apply to **code walkthroughs only** (not docs/planning steps).
 At the end of every code walkthrough, review the session and **break it into the distinct
 skills/topics it covered** (e.g. "Next.js App Router layouts", "SQL migrations", "GHA
 workflows", "Vitest mocking"). Use specific, reusable topic names so the same topic can be
-tracked across sessions. List them and ask the owner to rate **each topic** on both scales:
+tracked across sessions. Present them as a **numbered list** and ask the owner to rate
+**each topic** on both scales. The owner replies by number in short form, e.g. `1. S4 Q5`
+(S = SCHEMA, Q = QUALITY). If a topic is left unrated, log it as unrated and mention it once.
 
 **SCHEMA** (how much was new: sets how brief future explanations of that topic should be)
 
-| # | Label | Meaning |
-| --- | --- | --- |
-| 1 | Existing schema | I already knew everything covered. Yay me! |
-| 2 | Some new knowledge | I knew most of it; some concepts are clearer now. |
-| 3 | 50/50 | I knew a lot, but also learned lots of new info. |
-| 4 | Skill builder | I gained many new skills from this session. |
-| 5 | New concept | Most or all of the content was brand new to me. |
+| #   | Label              | Meaning                                           |
+| --- | ------------------ | ------------------------------------------------- |
+| 1   | Existing schema    | I already knew everything covered. Yay me!        |
+| 2   | Some new knowledge | I knew most of it; some concepts are clearer now. |
+| 3   | 50/50              | I knew a lot, but also learned lots of new info.  |
+| 4   | Skill builder      | I gained many new skills from this session.       |
+| 5   | New concept        | Most or all of the content was brand new to me.   |
 
 **QUALITY** (how good the explanation was)
 
-| # | Meaning |
-| --- | --- |
-| 1 | Confusing/unclear, needed a lot of follow-up, or contained info I know to be wrong. |
-| 2–4 | Somewhere in between. |
-| 5 | Perfectly clear; I'm confident the info is good and I can use these skills going forward. |
+| #   | Meaning                                                                                   |
+| --- | ----------------------------------------------------------------------------------------- |
+| 1   | Confusing/unclear, needed a lot of follow-up, or contained info I know to be wrong.       |
+| 2–4 | Somewhere in between.                                                                     |
+| 5   | Perfectly clear; I'm confident the info is good and I can use these skills going forward. |
 
 **Recording:** add one row per topic to `docs/learning-log.md` (date, phase/step, topic,
 SCHEMA, QUALITY, notes). Read the log at the start of each session, and check it for a
@@ -111,12 +121,11 @@ topic's history before explaining that topic.
 **How to adapt: SCHEMA.** The owner wants to learn fast and be challenged. Ratings
 **only ever make explanations briefer**. They never make them slower or more basic.
 
-- **SCHEMA 5:** no change. Keep the default level of detail for that topic.
-- **SCHEMA 4 → 1:** each step down means briefer explanations of that topic next time:
-  - **4:** slightly briefer. Trim the basics that were just covered.
-  - **3:** noticeably briefer. Mention the concept and focus on what's new.
-  - **2:** mostly skip. Just a line on anything genuinely new.
-  - **1:** skip explaining it unless something unusual comes up.
+- **SCHEMA 5, 4, 3:** no change. Keep the full default level of detail, **including the
+  basics**. The owner uses 3 for familiar tools whose underlying basics they want to review,
+  so don't trim fundamentals on a 3.
+- **SCHEMA 2:** briefer. Just a line or two on anything genuinely new.
+- **SCHEMA 1:** skip explaining it unless something unusual comes up.
 - Use the topic's recent history, not just the latest rating. Repeated low SCHEMA scores
   on a topic mean it's mastered.
 
@@ -151,8 +160,34 @@ topic's history before explaining that topic.
 
 ## Commands
 
-_To be filled in during Phase 1 (scaffold)._
+Run from the repo root. Node comes from nvm (`.nvmrc`), so in non-interactive shells
+(e.g. Claude's Bash tool) run `source ~/.nvm/nvm.sh` first.
+
+| Command             | What it does                                         |
+| ------------------- | ---------------------------------------------------- |
+| `pnpm install`      | Install dependencies (also installs the git hooks)   |
+| `pnpm dev`          | Start the dev server at http://localhost:3000        |
+| `pnpm build`        | Production build                                     |
+| `pnpm start`        | Serve the production build                           |
+| `pnpm lint`         | ESLint                                               |
+| `pnpm format`       | Format all files with Prettier (writes changes)      |
+| `pnpm format:check` | Check formatting without changing files (CI uses it) |
+| `pnpm typecheck`    | Generate Next.js route types, then `tsc --noEmit`    |
+
+CI (`.github/workflows/ci.yml`) runs format:check → lint (`--max-warnings=0`) → typecheck →
+build on every PR. Git hooks run lint-staged on commit and commitlint on commit messages.
 
 ## Project structure
 
-_To be filled in during Phase 1 (scaffold)._
+```
+src/app/                 Next.js App Router: folders are routes (layout.tsx, page.tsx)
+public/                  Static files served as-is
+docs/learning-log.md     Per-topic learning ratings (see Learning mode)
+.github/workflows/       CI (ci.yml) and PR-title check (pr-title.yml)
+.github/                 PR template, issue forms, Dependabot config
+.husky/                  Git hooks: pre-commit (lint-staged), commit-msg (commitlint)
+build_plan.md            Phased roadmap and status
+```
+
+Config files at the root: `eslint.config.mjs`, `.prettierrc.json`, `.lintstagedrc.json`,
+`commitlint.config.mjs`, `next.config.ts`, `tsconfig.json`, `.editorconfig`, `.nvmrc`.

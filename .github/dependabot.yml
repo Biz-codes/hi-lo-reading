@@ -1,0 +1,33 @@
+# Automated dependency update PRs.
+# Docs: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  # npm ecosystem also covers pnpm (reads pnpm-lock.yaml).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # PR titles like "chore(deps): bump next from 16.5.1 to 16.6.0"
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # One PR for all minor/patch updates; majors get their own PRs,
+      # because they may contain breaking changes.
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # PR titles like "ci(deps): bump actions/checkout from 7 to 8"
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]

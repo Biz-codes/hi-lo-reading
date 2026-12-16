@@ -211,10 +211,10 @@ Branch: `chore/phase-13-hardening`
 Only decisions that are still open are listed here. Once one is made, record it where it
 applies (the phase checklist or `CLAUDE.md`) and remove its row.
 
-| Decision | Needed by | Notes |
-| --- | --- | --- |
-| Source of word respellings | Phase 3 | Owner-supplied word lists, conversion from an open pronunciation dictionary, AI-assisted with owner review, or a mix |
-| Data access layer | Phase 5 | Supabase JS client + generated types vs. an ORM like Drizzle |
-| Text-to-speech provider | Phase 10 | Browser Web Speech API (free, voices vary) vs. a cloud TTS (consistent, costs money) |
-| Student privacy compliance | Phase 10 | Children's data (e.g. COPPA, FERPA, state laws) affects how student accounts work. Get proper advice before launch |
-| Pricing per tier | Phase 12 | Including the size of the contributor discount |
+| Decision                   | Needed by | Notes                                                                                                                |
+| -------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------- |
+| Source of word respellings | Phase 3   | Owner-supplied word lists, conversion from an open pronunciation dictionary, AI-assisted with owner review, or a mix |
+| Data access layer          | Phase 5   | Supabase JS client + generated types vs. an ORM like Drizzle                                                         |
+| Text-to-speech provider    | Phase 10  | Browser Web Speech API (free, voices vary) vs. a cloud TTS (consistent, costs money)                                 |
+| Student privacy compliance | Phase 10  | Children's data (e.g. COPPA, FERPA, state laws) affects how student accounts work. Get proper advice before launch   |
+| Pricing per tier           | Phase 12  | Including the size of the contributor discount                                                                       |

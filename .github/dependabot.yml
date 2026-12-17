@@ -9,7 +9,7 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
-    # PR titles like "chore(deps): bump next from 16.5.1 to 16.6.0"
+    # PR titles like "chore(deps): Bump next from 16.5.1 to 16.6.0"
     commit-message:
       prefix: chore
       include: scope
@@ -18,13 +18,19 @@ updates:
       # because they may contain breaking changes.
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint supports TypeScript <6.1.0, so newer versions break `pnpm lint`.
+      # This also blocks security updates to those versions.
+      # Remove once typescript-eslint supports TypeScript 7.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
       day: monday
-    # PR titles like "ci(deps): bump actions/checkout from 7 to 8"
+    # PR titles like "ci(deps): Bump actions/checkout from 7 to 8"
     commit-message:
       prefix: ci
       include: scope

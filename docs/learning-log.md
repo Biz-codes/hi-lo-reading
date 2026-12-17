@@ -7,6 +7,9 @@ Claude reads this at the start of each session and checks a topic's history befo
   basics of a familiar tool); 2 = briefer; 1 = skip.
 - **QUALITY:** 1 = unclear or wrong … 5 = perfectly clear and trustworthy. Below 5 → check
   chat feedback for the cause, and fact-check that topic more next time.
+- **Owner request (2026-12-17), until they say otherwise:** more handholding on YAML and
+  GitHub Actions. Explain syntax line by line and concepts from the ground up. For these
+  topics this overrides the "briefer" effect of low SCHEMA ratings.
 
 | Date       | Phase / step                      | Topic                                                                              | SCHEMA | QUALITY | Notes                                                                                                    |
 | ---------- | --------------------------------- | ---------------------------------------------------------------------------------- | ------ | ------- | -------------------------------------------------------------------------------------------------------- |
@@ -35,3 +38,12 @@ Claude reads this at the start of each session and checks a topic's history befo
 | 2026-12-16 | Phase 1 / step 5: repo hygiene    | Semantic versioning (major / minor / patch)                                        | 3      | 5       |                                                                                                          |
 | 2026-12-16 | Phase 1 / step 6: PR & protection | Required status checks in rulesets (context, integration_id, strict, merge states) | 4      | 5       |                                                                                                          |
 | 2026-12-16 | Phase 1 / step 6: PR & protection | PR workflow from the CLI (gh pr create/checks, PR body → squash commit)            | 3      | 5       |                                                                                                          |
+| 2026-12-17 | Dependabot fix / step 1: titles   | GHA conditional jobs (job vs. step `if:`)                                          | 4      | 4       | Wants more handholding on YAML/GHA                                                                       |
+| 2026-12-17 | Dependabot fix / step 1: titles   | GHA contexts and expression syntax                                                 | 4      | 4       | Wants more handholding. Omitted: a leading `!` needs quotes or `${{ }}`                                  |
+| 2026-12-17 | Dependabot fix / step 1: titles   | GHA PR author vs. actor                                                            | 4      | 4       | Wants more handholding. Imprecise: on re-runs `actor` stays the original user                            |
+| 2026-12-17 | Dependabot fix / step 1: titles   | Required checks: skipped vs. pending                                               | 3      | 4       | Wants more handholding on YAML/GHA                                                                       |
+| 2026-12-17 | Dependabot fix / step 2: ignore   | YAML structure (mappings, sequences, indentation)                                  | 4      | 5       |                                                                                                          |
+| 2026-12-17 | Dependabot fix / step 2: ignore   | YAML quoting and special characters                                                | 4      | 5       |                                                                                                          |
+| 2026-12-17 | Dependabot fix / step 2: ignore   | Dependabot `ignore` rules and version ranges                                       | 4      | 5       |                                                                                                          |
+| 2026-12-17 | Dependabot fix / step 2: ignore   | GHA `if:` expressions: YAML vs. Actions parsing                                    | 4      | 5       |                                                                                                          |
+| 2026-12-17 | Dependabot fix / step 2: ignore   | Workflow linting with `actionlint`                                                 | 4      | 5       |                                                                                                          |

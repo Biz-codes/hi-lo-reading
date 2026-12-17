@@ -11,11 +11,13 @@ can actually decode, built from the phonics concepts they've learned.
 
 ## Status
 
-Early development. See [`build_plan.md`](build_plan.md) for the roadmap.
+Early development. The app scaffold and CI are done; the test harness is next.
+See [`build_plan.md`](build_plan.md) for the roadmap and current status.
 
 ## Tech stack
 
-TypeScript · Next.js · Supabase (PostgreSQL) · Claude API · Vitest · Playwright · GitHub Actions
+- **In use:** TypeScript · Next.js · Tailwind CSS · GitHub Actions
+- **Planned:** Vitest · Playwright · Supabase (PostgreSQL) · Claude API
 
 ## Getting started
 

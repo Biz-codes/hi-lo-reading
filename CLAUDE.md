@@ -176,6 +176,7 @@ Run from the repo root. Node comes from nvm (`.nvmrc`), so in non-interactive sh
 
 CI (`.github/workflows/ci.yml`) runs format:check → lint (`--max-warnings=0`) → typecheck →
 build on every PR. Git hooks run lint-staged on commit and commitlint on commit messages.
+The PR-title check (`pr-title.yml`) skips PRs opened by Dependabot; CI still runs on them.
 
 ## Project structure
 

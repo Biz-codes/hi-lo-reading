@@ -4,6 +4,13 @@ Each phase is **one branch → one PR → merged to `main` with green CI**.
 Large phases may be split into several PRs; note that in the phase when it happens.
 Check boxes off as work merges.
 
+## Current status
+
+_Last updated 2026-12-17._
+
+- **Done:** Phase 0, and Phase 1 including its Dependabot follow-up.
+- **Next:** Phase 2, not started. Begin with its [handoff notes](#phase-2-handoff-notes).
+
 ## How every phase works
 
 1. Create a branch from up-to-date `main`: `<type>/phase-<n>-<short-name>`
@@ -50,12 +57,20 @@ Branch: `ci/phase-1-scaffold`
 - [x] Prettier + ESLint config; `.editorconfig`; `.nvmrc` / `engines` pinned
 - [x] Husky + lint-staged (format/lint staged files on commit)
 - [x] commitlint (Conventional Commits enforced on every local commit)
-- [x] GitHub Actions `ci.yml`: install → lint → type check → build, on every PR
+- [x] GitHub Actions `ci.yml`: install → format check → lint → type check → build, on every PR
+      and on pushes to `main`
 - [x] GitHub Actions PR-title check (Conventional Commit format)
 - [x] PR template + issue templates; Dependabot for npm + GitHub Actions
 - [x] Add CI jobs as **required status checks** in branch protection
 - [x] `package.json`: `"author": "Elizabeth Holley"`, `"license": "UNLICENSED"`
 - [x] Fill in `CLAUDE.md` → Commands and Project structure
+
+Follow-up (PR #5, `ci/dependabot-pr-checks`):
+
+- [x] PR-title check skips Dependabot PRs, whose titles break the case and length rules
+- [x] Dependabot ignores TypeScript `>=6.1.0`, which typescript-eslint doesn't support
+- [ ] Later, not blocking: remove that ignore rule once typescript-eslint supports TypeScript 7.
+      Until then, expect Dependabot to offer 6.0.x; judge that PR on its CI result.
 
 ## Phase 2: Test harness
 
@@ -67,6 +82,38 @@ Branch: `test/phase-2-test-harness`
 - [ ] One example test of each kind, so the pattern is clear
 - [ ] Coverage reporting with a minimum threshold enforced in CI
 - [ ] CI: separate `unit`, `integration`, `e2e` jobs, all required checks
+- [ ] CI: lint the workflow files with `actionlint` (proposed, confirm with the owner)
+
+### Phase 2 handoff notes
+
+**Proposed steps** (one at a time, each followed by a walkthrough and ratings):
+
+1. Create the branch from up-to-date `main`.
+2. Unit/component: Vitest + React Testing Library, with one example.
+3. Integration: a Vitest project in the Node environment. The example calls a small health-check
+   route handler directly, so it needs no Supabase (that arrives in Phase 5).
+4. E2E: Playwright against a production build.
+5. Coverage reporting and threshold.
+6. CI jobs, `actionlint`, docs and PR. Add the new required checks to the ruleset once they have
+   run on the PR, with the owner's OK.
+
+**Proposed defaults, to confirm with the owner before starting:**
+
+- Coverage minimum of 80%. The decoding engine can get a higher one in Phase 3.
+- Chromium only for now. Consider WebKit (iPads) in Phase 10.
+- Replace the starter home page with a simple "Hi-Lo Reading" placeholder to test against.
+
+**Found while planning** (recheck versions before installing):
+
+- Vitest can't render async Server Components, so test those with Playwright.
+- Vitest 5 lists `vite` as a peer dependency.
+- The Next.js Vitest guide installs `@types/node@24`. Keep 26 to match `.nvmrc`; Vitest 5 allows it.
+- ESLint doesn't ignore `coverage/` or `playwright-report/` yet, so generated reports could fail
+  lint's `--max-warnings=0`.
+- Cache Components keeps previous pages hidden in the DOM. Use visibility-aware Playwright
+  locators such as `getByRole`.
+- `actionlint` doesn't check `dependabot.yml` or property names under `github.event`.
+- The repo is public, so uploaded CI reports are too. Use made-up test data only.
 
 ## Phase 3: Decoding engine (the owner's readability system)
 
@@ -214,7 +261,9 @@ applies (the phase checklist or `CLAUDE.md`) and remove its row.
 | Decision                   | Needed by | Notes                                                                                                                |
 | -------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------- |
 | Source of word respellings | Phase 3   | Owner-supplied word lists, conversion from an open pronunciation dictionary, AI-assisted with owner review, or a mix |
+| Private data, public repo  | Phase 3   | Seed data, test words, prompts, reports vs. `CLAUDE.md` copyright rule. Proposed: fake fixtures, private real data   |
 | Data access layer          | Phase 5   | Supabase JS client + generated types vs. an ORM like Drizzle                                                         |
+| Dependabot security PRs    | Phase 6   | Alerts are on, security-update PRs are off. If turned on, `ignore` rules with `versions` apply to them too           |
 | Text-to-speech provider    | Phase 10  | Browser Web Speech API (free, voices vary) vs. a cloud TTS (consistent, costs money)                                 |
 | Student privacy compliance | Phase 10  | Children's data (e.g. COPPA, FERPA, state laws) affects how student accounts work. Get proper advice before launch   |
 | Pricing per tier           | Phase 12  | Including the size of the contributor discount                                                                       |

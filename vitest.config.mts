@@ -23,6 +23,18 @@ export default defineConfig({
           setupFiles: ["./vitest.setup.ts"],
         },
       },
+      {
+        extends: true,
+        test: {
+          name: "integration",
+          // Integration tests get their own folder: they exercise server code
+          // (route handlers, server actions, and later the local Supabase
+          // database) rather than one file in isolation.
+          include: ["tests/integration/**/*.test.ts"],
+          // Plain Node.js, like the server. No DOM.
+          environment: "node",
+        },
+      },
     ],
   },
 });

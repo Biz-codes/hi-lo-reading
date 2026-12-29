@@ -19,7 +19,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "prepare": "husky",
     "test": "vitest",
-    "test:unit": "vitest run --project unit"
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration"
   },
   "dependencies": {
     "next": "16.5.1",

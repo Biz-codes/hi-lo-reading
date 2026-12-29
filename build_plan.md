@@ -6,10 +6,11 @@ Check boxes off as work merges.
 
 ## Current status
 
-_Last updated 2026-12-17._
+_Last updated 2026-12-29._
 
 - **Done:** Phase 0, and Phase 1 including its Dependabot follow-up.
-- **Next:** Phase 2, not started. Begin with its [handoff notes](#phase-2-handoff-notes).
+- **In progress:** Phase 2, steps 1–5 done on branch `test/phase-2-test-harness` (local commits,
+  not pushed yet). Next is step 6 (CI). Begin with its [handoff notes](#phase-2-handoff-notes).
 
 ## How every phase works
 
@@ -76,42 +77,78 @@ Follow-up (PR #5, `ci/dependabot-pr-checks`):
 
 Branch: `test/phase-2-test-harness`
 
-- [ ] Vitest + React Testing Library for unit/component tests
-- [ ] Vitest integration-test project (separate config/folder; will run against local Supabase)
-- [ ] Playwright for e2e (runs against a production build in CI)
-- [ ] One example test of each kind, so the pattern is clear
-- [ ] Coverage reporting with a minimum threshold enforced in CI
+- [x] Vitest + React Testing Library for unit/component tests
+- [x] Vitest integration-test project (separate config/folder; will run against local Supabase)
+- [x] Playwright for e2e (runs against a production build in CI)
+- [x] One example test of each kind, so the pattern is clear
+- [x] Coverage reporting with an 80% minimum threshold (`pnpm test:coverage`)
+- [ ] Coverage threshold enforced in CI
 - [ ] CI: separate `unit`, `integration`, `e2e` jobs, all required checks
-- [ ] CI: lint the workflow files with `actionlint` (proposed, confirm with the owner)
+- [ ] CI: lint the workflow files with `actionlint` (confirmed by the owner)
 
 ### Phase 2 handoff notes
 
-**Proposed steps** (one at a time, each followed by a walkthrough and ratings):
+**Steps** (one at a time, each followed by a walkthrough and ratings):
 
-1. Create the branch from up-to-date `main`.
-2. Unit/component: Vitest + React Testing Library, with one example.
-3. Integration: a Vitest project in the Node environment. The example calls a small health-check
-   route handler directly, so it needs no Supabase (that arrives in Phase 5).
-4. E2E: Playwright against a production build.
-5. Coverage reporting and threshold.
-6. CI jobs, `actionlint`, docs and PR. Add the new required checks to the ruleset once they have
-   run on the PR, with the owner's OK.
+1. ~~Create the branch from up-to-date `main`.~~ Done. `main` couldn't be fetched at the time
+   (no GitHub access), so check the branch is based on the latest `origin/main` before pushing.
+2. ~~Unit/component: Vitest + React Testing Library, with one example.~~ Done.
+3. ~~Integration: a Vitest project in the Node environment, testing a health-check route.~~ Done.
+4. ~~E2E: Playwright against a production build.~~ Done.
+5. ~~Coverage reporting and threshold.~~ Done.
+6. **Next:** CI jobs, `actionlint`, docs and PR. Add the new required checks to the ruleset once
+   they have run on the PR, with the owner's OK.
 
-**Proposed defaults, to confirm with the owner before starting:**
+**Decisions made:** 80% coverage on lines, statements, functions and branches; Chromium only
+(consider WebKit for iPads in Phase 10); a "Hi-Lo Reading" placeholder home page; add `actionlint`.
 
-- Coverage minimum of 80%. The decoding engine can get a higher one in Phase 3.
-- Chromium only for now. Consider WebKit (iPads) in Phase 10.
-- Replace the starter home page with a simple "Hi-Lo Reading" placeholder to test against.
+**What exists now**
 
-**Found while planning** (recheck versions before installing):
+| Command                 | What it does                                                               |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `pnpm test`             | Vitest, both projects, watch mode in a terminal                            |
+| `pnpm test:unit`        | Vitest `unit` project once (jsdom, `src/**/*.test.{ts,tsx}`)               |
+| `pnpm test:integration` | Vitest `integration` project once (Node, `tests/integration/**/*.test.ts`) |
+| `pnpm test:coverage`    | Both Vitest projects once with coverage; fails below 80%                   |
+| `pnpm test:e2e`         | Playwright (`tests/e2e/`): builds, starts on port 3100, runs Chromium      |
+
+- Config: `vitest.config.mts` (projects + coverage), `vitest.setup.ts` (jest-dom, RTL cleanup),
+  `playwright.config.ts`.
+- Examples: `src/app/page.test.tsx` (unit), `tests/integration/health.test.ts` (calls
+  `GET /api/health` directly, mocking `connection()` from `next/server`), `tests/e2e/home.spec.ts`
+  (home page + `/api/health` over HTTP).
+- Fonts come from the `geist` package (`next/font/local`), so builds no longer need Google Fonts.
+- ESLint ignores `playwright-report/`, `test-results/` and `coverage/`.
+
+**Step 6 to-do**
+
+- **Open decision: where CI enforces coverage.** The threshold needs unit and integration tests
+  measured together (unit alone ≈ 33%, integration alone ≈ 67%, both fail at 80%).
+  - **A (recommended):** the `integration` job runs `pnpm test:coverage` (all Vitest tests);
+    the `unit` job runs `pnpm test:unit` without coverage for a fast signal. Name the step clearly,
+    since "integration" then also enforces coverage.
+  - **B:** `unit` and `integration` jobs save blob reports as artifacts; a fourth `coverage` job
+    merges them with `vitest --merge-reports --coverage`. Cleaner, but more YAML and another check.
+- `e2e` job: `pnpm exec playwright install --with-deps chromium`, then `pnpm test:e2e`
+  (`webServer` builds the app itself). `CI` turns on retries, `forbidOnly`, traces on retry and the
+  `github` reporter. Upload `playwright-report/` as an artifact (e.g. only on failure); the repo
+  is public, so reports are too.
+- `actionlint` job for `.github/workflows/*.yml`.
+- Update `CLAUDE.md`: the Commands table (the test scripts above), Project structure
+  (`tests/integration/`, `tests/e2e/`, the new config files) and the CI description.
+- Open the PR, then add `unit`, `integration`, `e2e` and `actionlint` as required checks
+  (with the owner's OK).
+
+**Gotchas found**
 
 - Vitest can't render async Server Components, so test those with Playwright.
-- Vitest 5 lists `vite` as a peer dependency.
-- The Next.js Vitest guide installs `@types/node@24`. Keep 26 to match `.nvmrc`; Vitest 5 allows it.
-- ESLint doesn't ignore `coverage/` or `playwright-report/` yet, so generated reports could fail
-  lint's `--max-warnings=0`.
-- Cache Components keeps previous pages hidden in the DOM. Use visibility-aware Playwright
-  locators such as `getByRole`.
+- Route handlers that call `connection()`, `cookies()` or `headers()` throw outside a Next request.
+  In integration tests, mock them with `vi.mock` (`next/server`, `next/headers`).
+- Importing the root layout in Vitest fails (`next/font/local`), so it's excluded from coverage.
+- Tailwind v4 puts its CSS in cascade layers; unlayered global CSS overrides utilities. Put
+  custom global CSS in `@layer base`.
+- Cache Components keeps previous pages hidden in the DOM. Use `getByRole` or
+  `.filter({ visible: true })` in Playwright, not bare CSS locators.
 - `actionlint` doesn't check `dependabot.yml` or property names under `github.event`.
 - The repo is public, so uploaded CI reports are too. Use made-up test data only.
 

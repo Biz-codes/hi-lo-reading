@@ -9,6 +9,26 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   test: {
+    // Only collected when run with `--coverage` (see `pnpm test:coverage`).
+    coverage: {
+      provider: "v8",
+      // Measure every source file, including ones no test imports yet, so
+      // untested code shows up as 0% instead of being left out.
+      include: ["src/**/*.{ts,tsx}"],
+      // The root layout can't be imported in Vitest: its Geist fonts use
+      // next/font/local, which only works inside Next's build. Playwright
+      // covers it. Nested layouts without fonts stay measured.
+      exclude: ["src/app/layout.tsx"],
+      // text: table in the terminal. html: browsable report in coverage/.
+      reporter: ["text", "html"],
+      // The run fails if total coverage drops below any of these (percent).
+      thresholds: {
+        lines: 80,
+        statements: 80,
+        functions: 80,
+        branches: 80,
+      },
+    },
     projects: [
       {
         // Inherit the whole root config above. This is Vitest's default;

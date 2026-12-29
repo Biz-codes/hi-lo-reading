@@ -76,7 +76,9 @@ Next.js code, follow `AGENTS.md` (imported below) and check the docs bundled at
 ## Working agreement: learning mode
 
 The owner is building their coding skills. They know TypeScript, Angular and React on the
-frontend, and **Node.js/Express and Python** on the backend.
+frontend, and **Node.js/Express and Python** on the backend. They have used **Playwright**
+for e2e tests in Angular, so keep Playwright basics brief and focus on what's specific to
+this project (Next.js, CI setup).
 **Next.js and Supabase are new to them.**
 
 - Work in small steps. After writing or changing code, **stop and walk through it**:
@@ -85,9 +87,9 @@ frontend, and **Node.js/Express and Python** on the backend.
 - **Organize each walkthrough by topic.** Its numbered sections are the rating topics:
   section 1 is topic 1, and so on, with the same names and order. Put things that aren't
   rated (e.g. a list of changed files) in an unnumbered part.
-- **Fact-check before asking for ratings.** Before the owner rates a walkthrough, have a
-  separate agent check it for accuracy against the installed packages' source, types and docs.
-  Report what it found, and correct any mistakes, before asking for ratings.
+- **Fact-check every walkthrough before sending it.** Write a draft, have a separate agent
+  check it for accuracy against the installed packages' source, types and docs, and fix any
+  mistakes. Only then send it to the owner, with a short note on what the check changed.
 - **Commit each step.** After the owner has rated a step, commit it on the phase branch
   as one or more small Conventional Commits (this counts as the owner's request to commit).
   Push and open the PR only when the owner asks.

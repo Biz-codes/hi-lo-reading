@@ -82,6 +82,15 @@ frontend, and **Node.js/Express and Python** on the backend.
 - Work in small steps. After writing or changing code, **stop and walk through it**:
   what it does, why it is built that way, and any Next.js/Supabase concepts involved.
   Don't start the next step until the owner says to.
+- **Organize each walkthrough by topic.** Its numbered sections are the rating topics:
+  section 1 is topic 1, and so on, with the same names and order. Put things that aren't
+  rated (e.g. a list of changed files) in an unnumbered part.
+- **Fact-check before asking for ratings.** Before the owner rates a walkthrough, have a
+  separate agent check it for accuracy against the installed packages' source, types and docs.
+  Report what it found, and correct any mistakes, before asking for ratings.
+- **Commit each step.** After the owner has rated a step, commit it on the phase branch
+  as one or more small Conventional Commits (this counts as the owner's request to commit).
+  Push and open the PR only when the owner asks.
 - Where it helps, compare new concepts to what the owner already knows: Angular/React for
   frontend, Express (routes, middleware, `req`/`res`) for Next.js server code.
 - Prefer clear, idiomatic code over clever code.
@@ -148,7 +157,8 @@ A direct owner request for more detail, recorded at the top of the learning log,
 - **One branch + one PR per build-plan phase** (or major step), e.g. `feat/phase-3-decoding-engine`.
 - **Never commit or push straight to `main`.** It is protected. Changes merge only through
   a PR with green CI.
-- Commit or push only when the owner asks. Keep commits small and focused.
+- Commit or push only when the owner asks, except that each rated step is committed
+  (see Learning mode). Keep commits small and focused.
 - Never commit secrets (`.env*`, API keys, Supabase service keys).
 
 ## Testing rules

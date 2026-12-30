@@ -6,11 +6,12 @@ Check boxes off as work merges.
 
 ## Current status
 
-_Last updated 2026-12-29._
+_Last updated 2026-12-30._
 
 - **Done:** Phase 0, and Phase 1 including its Dependabot follow-up.
-- **In progress:** Phase 2, steps 1–5 done on branch `test/phase-2-test-harness` (local commits,
-  not pushed yet). Next is step 6 (CI). Begin with its [handoff notes](#phase-2-handoff-notes).
+- **In progress:** Phase 2, on branch `test/phase-2-test-harness`. All the offline work is done.
+  What's left needs GitHub: see its [handoff notes](#phase-2-handoff-notes).
+- **Next:** Phase 3, on a new branch from `main` once Phase 2 has merged.
 
 ## How every phase works
 
@@ -82,9 +83,10 @@ Branch: `test/phase-2-test-harness`
 - [x] Playwright for e2e (runs against a production build in CI)
 - [x] One example test of each kind, so the pattern is clear
 - [x] Coverage reporting with an 80% minimum threshold (`pnpm test:coverage`)
-- [ ] Coverage threshold enforced in CI
-- [ ] CI: separate `unit`, `integration`, `e2e` jobs, all required checks
-- [ ] CI: lint the workflow files with `actionlint` (confirmed by the owner)
+- [x] Coverage threshold enforced in CI (by the `integration` job)
+- [x] CI: separate `unit`, `integration`, `e2e` jobs
+- [x] CI: lint the workflow files with `actionlint`
+- [ ] Make the four new jobs required checks
 
 ### Phase 2 handoff notes
 
@@ -96,8 +98,8 @@ Branch: `test/phase-2-test-harness`
 3. ~~Integration: a Vitest project in the Node environment, testing a health-check route.~~ Done.
 4. ~~E2E: Playwright against a production build.~~ Done.
 5. ~~Coverage reporting and threshold.~~ Done.
-6. **Next:** CI jobs, `actionlint`, docs and PR. Add the new required checks to the ruleset once
-   they have run on the PR, with the owner's OK.
+6. ~~CI jobs, `actionlint` and docs.~~ Done.
+7. **Next (needs GitHub):** push, open the PR and add the required checks.
 
 **Decisions made:** 80% coverage on lines, statements, functions and branches; Chromium only
 (consider WebKit for iPads in Phase 10); a "Hi-Lo Reading" placeholder home page; add `actionlint`.
@@ -120,24 +122,13 @@ Branch: `test/phase-2-test-harness`
 - Fonts come from the `geist` package (`next/font/local`), so builds no longer need Google Fonts.
 - ESLint ignores `playwright-report/`, `test-results/` and `coverage/`.
 
-**Step 6 to-do**
+**Step 7 to-do**
 
-- **Open decision: where CI enforces coverage.** The threshold needs unit and integration tests
-  measured together (unit alone ≈ 33%, integration alone ≈ 67%, both fail at 80%).
-  - **A (recommended):** the `integration` job runs `pnpm test:coverage` (all Vitest tests);
-    the `unit` job runs `pnpm test:unit` without coverage for a fast signal. Name the step clearly,
-    since "integration" then also enforces coverage.
-  - **B:** `unit` and `integration` jobs save blob reports as artifacts; a fourth `coverage` job
-    merges them with `vitest --merge-reports --coverage`. Cleaner, but more YAML and another check.
-- `e2e` job: `pnpm exec playwright install --with-deps chromium`, then `pnpm test:e2e`
-  (`webServer` builds the app itself). `CI` turns on retries, `forbidOnly`, traces on retry and the
-  `github` reporter. Upload `playwright-report/` as an artifact (e.g. only on failure); the repo
-  is public, so reports are too.
-- `actionlint` job for `.github/workflows/*.yml`.
-- Update `CLAUDE.md`: the Commands table (the test scripts above), Project structure
-  (`tests/integration/`, `tests/e2e/`, the new config files) and the CI description.
-- Open the PR, then add `unit`, `integration`, `e2e` and `actionlint` as required checks
-  (with the owner's OK).
+- Check the branch is based on the latest `origin/main`, then push it and open the PR.
+- The new jobs have only been tried locally, so watch their first run on GitHub.
+- Once they pass, add them to the ruleset as required checks (with the owner's OK). The ruleset
+  uses each job's `name`: `Unit tests`, `Integration tests and coverage`, `E2E tests` and
+  `Workflow lint`.
 
 **Gotchas found**
 

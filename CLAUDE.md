@@ -76,12 +76,23 @@ Next.js code, follow `AGENTS.md` (imported below) and check the docs bundled at
 ## Working agreement: learning mode
 
 The owner is building their coding skills. They know TypeScript, Angular and React on the
-frontend, and **Node.js/Express and Python** on the backend.
+frontend, and **Node.js/Express and Python** on the backend. They have used **Playwright**
+for e2e tests in Angular, so keep Playwright basics brief and focus on what's specific to
+this project (Next.js, CI setup).
 **Next.js and Supabase are new to them.**
 
 - Work in small steps. After writing or changing code, **stop and walk through it**:
   what it does, why it is built that way, and any Next.js/Supabase concepts involved.
   Don't start the next step until the owner says to.
+- **Organize each walkthrough by topic.** Its numbered sections are the rating topics:
+  section 1 is topic 1, and so on, with the same names and order. Put things that aren't
+  rated (e.g. a list of changed files) in an unnumbered part.
+- **Fact-check every walkthrough before sending it.** Write a draft, have a separate agent
+  check it for accuracy against the installed packages' source, types and docs, and fix any
+  mistakes. Only then send it to the owner, with a short note on what the check changed.
+- **Commit each step.** After the owner has rated a step, commit it on the phase branch
+  as one or more small Conventional Commits (this counts as the owner's request to commit).
+  Push and open the PR only when the owner asks.
 - Where it helps, compare new concepts to what the owner already knows: Angular/React for
   frontend, Express (routes, middleware, `req`/`res`) for Next.js server code.
 - Prefer clear, idiomatic code over clever code.
@@ -148,7 +159,8 @@ A direct owner request for more detail, recorded at the top of the learning log,
 - **One branch + one PR per build-plan phase** (or major step), e.g. `feat/phase-3-decoding-engine`.
 - **Never commit or push straight to `main`.** It is protected. Changes merge only through
   a PR with green CI.
-- Commit or push only when the owner asks. Keep commits small and focused.
+- Commit or push only when the owner asks, except that each rated step is committed
+  (see Learning mode). Keep commits small and focused.
 - Never commit secrets (`.env*`, API keys, Supabase service keys).
 
 ## Testing rules
@@ -165,26 +177,43 @@ A direct owner request for more detail, recorded at the top of the learning log,
 Run from the repo root. Node comes from nvm (`.nvmrc`), so in non-interactive shells
 (e.g. Claude's Bash tool) run `source ~/.nvm/nvm.sh` first.
 
-| Command             | What it does                                         |
-| ------------------- | ---------------------------------------------------- |
-| `pnpm install`      | Install dependencies (also installs the git hooks)   |
-| `pnpm dev`          | Start the dev server at http://localhost:3000        |
-| `pnpm build`        | Production build                                     |
-| `pnpm start`        | Serve the production build                           |
-| `pnpm lint`         | ESLint                                               |
-| `pnpm format`       | Format all files with Prettier (writes changes)      |
-| `pnpm format:check` | Check formatting without changing files (CI uses it) |
-| `pnpm typecheck`    | Generate Next.js route types, then `tsc --noEmit`    |
+| Command                 | What it does                                                      |
+| ----------------------- | ----------------------------------------------------------------- |
+| `pnpm install`          | Install dependencies (also installs the git hooks)                |
+| `pnpm dev`              | Start the dev server at http://localhost:3000                     |
+| `pnpm build`            | Production build                                                  |
+| `pnpm start`            | Serve the production build                                        |
+| `pnpm lint`             | ESLint                                                            |
+| `pnpm format`           | Format all files with Prettier (writes changes)                   |
+| `pnpm format:check`     | Check formatting without changing files (CI uses it)              |
+| `pnpm typecheck`        | Generate Next.js route types, then `tsc --noEmit`                 |
+| `pnpm test`             | Vitest, unit + integration, in watch mode                         |
+| `pnpm test:unit`        | Unit tests once                                                   |
+| `pnpm test:integration` | Integration tests once                                            |
+| `pnpm test:coverage`    | Unit + integration once; fails below 80% coverage                 |
+| `pnpm test:e2e`         | Playwright: builds the app, starts it on port 3100, runs Chromium |
 
-CI (`.github/workflows/ci.yml`) runs format:check → lint (`--max-warnings=0`) → typecheck →
-build on every PR and on pushes to `main`. Git hooks run lint-staged on commit and commitlint
-on commit messages.
+Before the first `pnpm test:e2e`, run `pnpm exec playwright install chromium`.
+
+CI (`.github/workflows/ci.yml`) runs five parallel jobs on every PR and on pushes to `main`:
+
+- **Quality checks:** format:check → lint (`--max-warnings=0`) → typecheck → build
+- **Unit tests:** `test:unit`
+- **Integration tests and coverage:** `test:coverage` (runs the unit tests too, because the
+  80% minimum counts both kinds together)
+- **E2E tests:** `test:e2e`; uploads the Playwright report if it fails
+- **Workflow lint:** `actionlint` on the workflow files
+
+Git hooks run lint-staged on commit and commitlint on commit messages.
 The PR-title check (`pr-title.yml`) skips PRs opened by Dependabot; CI still runs on them.
 
 ## Project structure
 
 ```
 src/app/                 Next.js App Router: folders are routes (layout.tsx, page.tsx)
+src/**/*.test.{ts,tsx}   Unit tests, next to the code they test
+tests/integration/       Integration tests (Vitest, Node environment)
+tests/e2e/               End-to-end tests (Playwright)
 public/                  Static files served as-is
 docs/learning-log.md     Per-topic learning ratings (see Learning mode)
 .github/workflows/       CI (ci.yml) and PR-title check (pr-title.yml)
@@ -196,5 +225,6 @@ AGENTS.md                Next.js agent rules (generated by next dev)
 ```
 
 Config files at the root: `eslint.config.mjs`, `.prettierrc.json`, `.lintstagedrc.json`,
-`commitlint.config.mjs`, `next.config.ts`, `tsconfig.json`, `.editorconfig`, `.nvmrc`,
+`commitlint.config.mjs`, `next.config.ts`, `tsconfig.json`, `vitest.config.mts`,
+`vitest.setup.ts`, `playwright.config.ts`, `.editorconfig`, `.nvmrc`,
 `.gitignore`, `.prettierignore`, `pnpm-workspace.yaml`.

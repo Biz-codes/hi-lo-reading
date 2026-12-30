@@ -11,13 +11,13 @@ can actually decode, built from the phonics concepts they've learned.
 
 ## Status
 
-Early development. The app scaffold and CI are done; the test harness is next.
+Early development. The app scaffold, CI and test harness are done; the decoding engine is next.
 See [`build_plan.md`](build_plan.md) for the roadmap and current status.
 
 ## Tech stack
 
-- **In use:** TypeScript · Next.js · Tailwind CSS · GitHub Actions
-- **Planned:** Vitest · Playwright · Supabase (PostgreSQL) · Claude API
+- **In use:** TypeScript · Next.js · Tailwind CSS · Vitest · Playwright · GitHub Actions
+- **Planned:** Supabase (PostgreSQL) · Claude API
 
 ## Getting started
 
@@ -32,7 +32,8 @@ pnpm install         # installs dependencies and git hooks
 pnpm dev             # http://localhost:3000
 ```
 
-Useful scripts: `pnpm lint`, `pnpm format`, `pnpm typecheck`, `pnpm build`.
+Useful scripts: `pnpm lint`, `pnpm format`, `pnpm typecheck`, `pnpm build`,
+`pnpm test`, `pnpm test:e2e`.
 
 ## Contributing
 

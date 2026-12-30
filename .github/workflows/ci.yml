@@ -49,3 +49,101 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit tests
+        run: pnpm test:unit
+
+  # Coverage counts unit and integration tests together, so this job runs both.
+  # It fails if a test fails or total coverage is below the minimum in vitest.config.mts.
+  integration:
+    name: Integration tests and coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run all Vitest tests and enforce the coverage minimum
+        run: pnpm test:coverage
+
+  e2e:
+    name: E2E tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # --with-deps also installs the Linux system libraries Chromium needs.
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Playwright builds and starts the app itself (webServer in playwright.config.ts).
+      - name: Run e2e tests
+        run: pnpm test:e2e
+
+      # The repo is public, so this report is too. Use made-up test data only.
+      - name: Upload the Playwright report if a step failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  actionlint:
+    name: Workflow lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      # actionlint is a Go program, and GitHub's Ubuntu runners come with Go.
+      # Dependabot doesn't update this version, so bump it by hand.
+      - name: Lint the workflow files
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -color

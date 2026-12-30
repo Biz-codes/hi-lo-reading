@@ -9,8 +9,8 @@ Check boxes off as work merges.
 _Last updated 2026-12-30._
 
 - **Done:** Phase 0, and Phase 1 including its Dependabot follow-up.
-- **In progress:** Phase 2, on branch `test/phase-2-test-harness`. All the offline work is done.
-  What's left needs GitHub: see its [handoff notes](#phase-2-handoff-notes).
+- **In review:** Phase 2, in [PR #10](https://github.com/Biz-codes/hi-lo-reading/pull/10) from
+  `test/phase-2-test-harness`. All steps are done and CI is green; merging it finishes the phase.
 - **Next:** Phase 3, on a new branch from `main` once Phase 2 has merged.
 
 ## How every phase works
@@ -86,7 +86,7 @@ Branch: `test/phase-2-test-harness`
 - [x] Coverage threshold enforced in CI (by the `integration` job)
 - [x] CI: separate `unit`, `integration`, `e2e` jobs
 - [x] CI: lint the workflow files with `actionlint`
-- [ ] Make the four new jobs required checks
+- [x] Make the four new jobs required checks
 
 ### Phase 2 handoff notes
 
@@ -99,7 +99,7 @@ Branch: `test/phase-2-test-harness`
 4. ~~E2E: Playwright against a production build.~~ Done.
 5. ~~Coverage reporting and threshold.~~ Done.
 6. ~~CI jobs, `actionlint` and docs.~~ Done.
-7. **Next (needs GitHub):** push, open the PR and add the required checks.
+7. ~~Push, open the PR and add the required checks.~~ Done (PR #10).
 
 **Decisions made:** 80% coverage on lines, statements, functions and branches; Chromium only
 (consider WebKit for iPads in Phase 10); a "Hi-Lo Reading" placeholder home page; add `actionlint`.
@@ -122,13 +122,10 @@ Branch: `test/phase-2-test-harness`
 - Fonts come from the `geist` package (`next/font/local`), so builds no longer need Google Fonts.
 - ESLint ignores `playwright-report/`, `test-results/` and `coverage/`.
 
-**Step 7 to-do**
-
-- Check the branch is based on the latest `origin/main`, then push it and open the PR.
-- The new jobs have only been tried locally, so watch their first run on GitHub.
-- Once they pass, add them to the ruleset as required checks (with the owner's OK). The ruleset
-  uses each job's `name`: `Unit tests`, `Integration tests and coverage`, `E2E tests` and
-  `Workflow lint`.
+**Required checks on `main`** (ruleset "Protect main", matched by each job's `name`):
+`Quality checks`, `Unit tests`, `Integration tests and coverage`, `E2E tests`, `Workflow lint`
+and `Conventional Commit title`. Renaming a job means updating the ruleset too, or PRs wait
+forever on the old name.
 
 **Gotchas found**
 
